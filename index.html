@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BLUR — Котик или девушка?</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: var(--tg-theme-bg-color, #111318);
+      --secondary-bg: var(--tg-theme-secondary-bg-color, #1b1f28);
+      --text: var(--tg-theme-text-color, #f4f6fb);
+      --hint: var(--tg-theme-hint-color, #8e96aa);
+      --accent: var(--tg-theme-button-color, #ff6b4a);
+      --accent-text: var(--tg-theme-button-text-color, #ffffff);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--secondary-bg);
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+    }
+
+    .logo {
+      font-weight: 800;
+      letter-spacing: 1px;
+      font-size: 16px;
+    }
+
+    .stats-pill {
+      color: var(--hint);
+      font-weight: 600;
+    }
+
+    .global-bar {
+      background: var(--secondary-bg);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 12px;
+      color: var(--hint);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .card-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      max-height: 56vh;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #1e2330;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: filter 0.45s ease, transform 0.45s ease;
+    }
+
+    .card-img.blurred {
+      filter: blur(26px) saturate(1.25);
+      transform: scale(1.14);
+    }
+
+    .badge-18 {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(255, 59, 92, 0.9);
+      color: #fff;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      z-index: 3;
+      backdrop-filter: blur(6px);
+    }
+
+    .question-badge {
+      position: absolute;
+      z-index: 2;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 800;
+      color: #fff;
+      transition: opacity 0.25s ease;
+    }
+
+    .question-badge.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .result-banner {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(15, 18, 25, 0.86);
+      backdrop-filter: blur(10px);
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.25s ease;
+      z-index: 3;
+    }
+
+    .result-banner.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .prompt-text {
+      text-align: center;
+      font-size: 13px;
+      color: var(--hint);
+      font-weight: 600;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    button {
+      border: none;
+      border-radius: 16px;
+      padding: 16px 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn-cat {
+      background: #ff8a3d;
+      color: #fff;
+    }
+
+    .btn-girl {
+      background: #e84c88;
+      color: #fff;
+    }
+
+    .btn-next {
+      width: 100%;
+      background: var(--accent);
+      color: var(--accent-text);
+      display: none;
+    }
+
+    .btn-next.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="logo">BLUR</div>
+    <div class="stats-pill">🔥 Серия: <span id="streak">0</span> | Счёт: <span id="score">0/0</span></div>
+  </div>
+
+  <div class="global-bar">
+    <span>🌍 Всего ответов: <b id="globalTotal">14 820</b></span>
+    <span>Угадали: <b id="globalRate">54%</b></span>
+  </div>
+
+  <div class="card-wrap" id="cardWrap">
+    <div class="badge-18" id="badge18" style="display: none;">18+</div>
+    <div class="question-badge" id="qBadge">?</div>
+    <img id="cardImg" class="card-img blurred" alt="Кто здесь?" />
+    <div class="result-banner" id="resultBanner"></div>
+  </div>
+
+  <div class="controls">
+    <div class="prompt-text" id="promptText">Кто скрывается под размытием?</div>
+    <div class="btn-row" id="guessButtons">
+      <button class="btn-cat" onclick="makeGuess('cat')">🐱 Котик</button>
+      <button class="btn-girl" onclick="makeGuess('girl')">👙 Девушка</button>
+    </div>
+    <button class="btn-next" id="nextBtn" onclick="nextCard()">Дальше →</button>
+  </div>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    // Генератор тестовых SVG-карточек (замени url на реальные картинки для теста)
+    function makeMockSvg(label, bg1, bg2, shapeColor) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="600" height="750" viewBox="0 0 600 750">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${bg1}"/>
+              <stop offset="100%" stop-color="${bg2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="750" fill="url(#g)"/>
+          <ellipse cx="300" cy="410" rx="145" ry="190" fill="${shapeColor}" opacity="0.85"/>
+          <circle cx="300" cy="220" r="85" fill="${shapeColor}" opacity="0.9"/>
+          <text x="300" y="670" font-family="sans-serif" font-size="36" font-weight="bold" fill="#ffffff" text-anchor="middle">${label}</text>
+        </svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    const CARDS = [
+      { type: "cat", is18: false, guessPct: 61, url: makeMockSvg("🐱 РЫЖИЙ КОТ", "#d97736", "#5c2e14", "#f7b267") },
+      { type: "girl", is18: true,  guessPct: 43, url: makeMockSvg("👙 ПЛЯЖНЫЙ КАДР", "#e29578", "#6d3b47", "#ffcdb2") },
+      { type: "cat", is18: true,  guessPct: 38, url: makeMockSvg("🐱 СФИНКС БЕЗ ШЕРСТИ", "#d4a373", "#6b4f3b", "#faedcd") },
+      { type: "girl", is18: false, guessPct: 57, url: makeMockSvg("👙 ЛЕТНИЙ ВАЙБ", "#4ea8de", "#1d3557", "#f4a261") },
+      { type: "cat", is18: false, guessPct: 72, url: makeMockSvg("🐱 ЧЁРНЫЙ ПУШИСТИК", "#2b2d42", "#12131a", "#8d99ae") },
+      { type: "girl", is18: true,  guessPct: 49, url: makeMockSvg("👙 БАССЕЙН", "#00b4d8", "#03045e", "#ffb4a2") }
+    ];
+
+    let currentIndex = -1;
+    let streak = 0;
+    let correctCount = 0;
+    let totalCount = 0;
+    let globalTotal = 14820;
+    let answered = false;
+
+    const cardImg = document.getElementById("cardImg");
+    const badge18 = document.getElementById("badge18");
+    const qBadge = document.getElementById("qBadge");
+    const resultBanner = document.getElementById("resultBanner");
+    const guessButtons = document.getElementById("guessButtons");
+    const nextBtn = document.getElementById("nextBtn");
+    const promptText = document.getElementById("promptText");
+
+    function nextCard() {
+      answered = false;
+      let nextIdx;
+      do {
+        nextIdx = Math.floor(Math.random() * CARDS.length);
+      } while (nextIdx === currentIndex && CARDS.length > 1);
+      currentIndex = nextIdx;
+
+      const card = CARDS[currentIndex];
+      cardImg.classList.add("blurred");
+      cardImg.src = card.url;
+
+      badge18.style.display = card.is18 ? "block" : "none";
+      qBadge.classList.remove("hidden");
+      resultBanner.classList.remove("show");
+      guessButtons.style.display = "grid";
+      nextBtn.classList.remove("show");
+      promptText.textContent = "Кто скрывается под размытием?";
+    }
+
+    function makeGuess(choice) {
+      if (answered) return;
+      answered = true;
+
+      const card = CARDS[currentIndex];
+      const isCorrect = choice === card.type;
+
+      totalCount++;
+      globalTotal++;
+      if (isCorrect) {
+        correctCount++;
+        streak++;
+        tg?.HapticFeedback?.notificationOccurred("success");
+      } else {
+        streak = 0;
+        tg?.HapticFeedback?.notificationOccurred("error");
+      }
+
+      cardImg.classList.remove("blurred");
+      qBadge.classList.add("hidden");
+      guessButtons.style.display = "none";
+      nextBtn.classList.add("show");
+
+      const who = card.type === "cat" ? "котик 🐱" : "девушка 👙";
+      resultBanner.innerHTML = isCorrect
+        ? `✅ В точку! Это ${who}. Угадали ${card.guessPct}% игроков`
+        : `❌ Мимо! Это ${who}. Угадали ${card.guessPct}% игроков`;
+      resultBanner.classList.add("show");
+      promptText.textContent = "Нажми «Дальше», чтобы продолжить";
+
+      document.getElementById("streak").textContent = streak;
+      document.getElementById("score").textContent = `${correctCount}/${totalCount}`;
+      document.getElementById("globalTotal").textContent = globalTotal.toLocaleString("ru-RU");
+    }
+
+    nextCard();
+  </script>
+</body>
+</html>
