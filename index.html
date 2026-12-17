@@ -1,18 +1,23 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>BLUR — Котик или девушка?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>BLUR</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: var(--tg-theme-bg-color, #111318);
-      --secondary-bg: var(--tg-theme-secondary-bg-color, #1b1f28);
-      --text: var(--tg-theme-text-color, #f4f6fb);
-      --hint: var(--tg-theme-hint-color, #8e96aa);
-      --accent: var(--tg-theme-button-color, #ff6b4a);
-      --accent-text: var(--tg-theme-button-text-color, #ffffff);
+      --bg: #131720;
+      --surface: #1d2330;
+      --surface-soft: #252c3b;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f5f7fb;
+      --muted: #8b95a8;
+      --orange-1: #ff9a62;
+      --orange-2: #f4724f;
+      --pink-1: #ff79b0;
+      --pink-2: #d9468f;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     * {
@@ -21,59 +26,123 @@
       user-select: none;
     }
 
-    body {
+    html, body {
       margin: 0;
-      padding: 16px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 0;
+      height: 100%;
       background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+    }
+
+    .app {
+      height: 100%;
+      max-width: 440px;
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      padding: 12px 16px 0;
     }
 
-    .top-bar {
+    /* Шапка */
+    .header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: var(--secondary-bg);
-      padding: 10px 14px;
-      border-radius: 14px;
-      font-size: 13px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
     }
 
     .logo {
+      font-size: 24px;
       font-weight: 800;
-      letter-spacing: 1px;
-      font-size: 16px;
+      letter-spacing: 0.8px;
+      color: #ffffff;
     }
 
-    .stats-pill {
-      color: var(--hint);
-      font-weight: 600;
-    }
-
-    .global-bar {
-      background: var(--secondary-bg);
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-size: 12px;
-      color: var(--hint);
+    .header-right {
       display: flex;
-      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-help {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: #d6dde9;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .currency-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .cur-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Глобальная статистика */
+    .global-bar {
+      margin-top: 10px;
+      background: linear-gradient(180deg, #1d2330 0%, #171c26 100%);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      text-align: center;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .global-bar b {
+      color: #e6ebf4;
+      font-weight: 700;
+    }
+
+    /* Основная карточка */
+    .card-area {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 12px 0;
+      min-height: 0;
     }
 
     .card-wrap {
       position: relative;
       width: 100%;
-      aspect-ratio: 4 / 5;
-      max-height: 56vh;
-      border-radius: 22px;
+      height: 100%;
+      max-height: 410px;
+      border-radius: 20px;
       overflow: hidden;
-      background: #1e2330;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      background: #232836;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.06);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -83,154 +152,306 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: filter 0.45s ease, transform 0.45s ease;
+      transition: filter 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .card-img.blurred {
-      filter: blur(26px) saturate(1.25);
-      transform: scale(1.14);
+      filter: blur(22px) saturate(1.1);
+      transform: scale(1.12);
     }
 
     .badge-18 {
       position: absolute;
-      top: 14px;
-      right: 14px;
-      background: rgba(255, 59, 92, 0.9);
+      top: 12px;
+      right: 12px;
+      z-index: 4;
+      background: rgba(20, 24, 34, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       color: #fff;
-      font-weight: 800;
-      font-size: 12px;
+      font-size: 13px;
+      font-weight: 700;
       padding: 5px 10px;
       border-radius: 999px;
-      z-index: 3;
-      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      gap: 4px;
     }
 
-    .question-badge {
+    /* Стеклянный круг с ? по центру */
+    .q-ring-outer {
       position: absolute;
-      z-index: 2;
-      width: 68px;
-      height: 68px;
+      z-index: 3;
+      width: 112px;
+      height: 112px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 32px;
-      font-weight: 800;
-      color: #fff;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.25s ease, transform 0.25s ease;
     }
 
-    .question-badge.hidden {
+    .q-ring-inner {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 0 24px rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .q-ring-outer.hidden {
       opacity: 0;
+      transform: scale(0.8);
       pointer-events: none;
     }
 
-    .result-banner {
+    .result-toast {
       position: absolute;
-      bottom: 14px;
-      left: 14px;
-      right: 14px;
-      padding: 12px 14px;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 4;
+      background: rgba(16, 20, 29, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-radius: 14px;
-      background: rgba(15, 18, 25, 0.86);
-      backdrop-filter: blur(10px);
-      font-size: 14px;
+      padding: 10px 12px;
+      font-size: 13px;
       font-weight: 600;
       text-align: center;
       opacity: 0;
       transform: translateY(8px);
       transition: all 0.25s ease;
-      z-index: 3;
     }
 
-    .result-banner.show {
+    .result-toast.show {
       opacity: 1;
       transform: translateY(0);
     }
 
+    /* Кнопки выбора */
     .controls {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .prompt-text {
+    .prompt {
       text-align: center;
-      font-size: 13px;
-      color: var(--hint);
-      font-weight: 600;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: #ffffff;
     }
 
     .btn-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 12px;
     }
 
-    button {
+    .btn {
       border: none;
-      border-radius: 16px;
-      padding: 16px 12px;
-      font-size: 16px;
-      font-weight: 700;
+      border-radius: 14px;
+      height: 52px;
+      font-size: 18px;
+      font-weight: 800;
+      color: #fff;
       cursor: pointer;
-      transition: transform 0.1s ease, opacity 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s ease, filter 0.15s ease;
     }
 
-    button:active {
-      transform: scale(0.97);
+    .btn:active {
+      transform: scale(0.96);
     }
 
     .btn-cat {
-      background: #ff8a3d;
-      color: #fff;
+      background: linear-gradient(135deg, var(--orange-1), var(--orange-2));
+      box-shadow: 0 6px 22px rgba(244, 114, 79, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
 
     .btn-girl {
-      background: #e84c88;
-      color: #fff;
+      background: linear-gradient(135deg, var(--pink-1), var(--pink-2));
+      box-shadow: 0 6px 22px rgba(217, 70, 143, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
 
     .btn-next {
       width: 100%;
-      background: var(--accent);
-      color: var(--accent-text);
       display: none;
+      background: linear-gradient(135deg, #4b8dff, #2563eb);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
     }
 
     .btn-next.show {
-      display: block;
+      display: flex;
+    }
+
+    /* Прогресс серии (Streak) */
+    .streak-bar {
+      margin-top: 4px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #d6dde9;
+    }
+
+    .streak-label {
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 10px;
+      border-radius: 999px;
+      background: #2b3344;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 70%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff7e47, #ffae52);
+      transition: width 0.35s ease;
+    }
+
+    .streak-count {
+      color: #b7c0d1;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Нижний таб-бар */
+    .tabbar {
+      margin: 0 -16px;
+      padding: 8px 10px calc(8px + var(--safe-bottom));
+      background: #171c26;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .tab {
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 0;
+    }
+
+    .tab .icon {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .tab.active {
+      color: #ffffff;
     }
   </style>
 </head>
 <body>
-  <div class="top-bar">
-    <div class="logo">BLUR</div>
-    <div class="stats-pill">🔥 Серия: <span id="streak">0</span> | Счёт: <span id="score">0/0</span></div>
-  </div>
+  <div class="app">
+    <div>
+      <!-- Шапка -->
+      <div class="header">
+        <div class="logo">BLUR</div>
+        <div class="header-right">
+          <button class="icon-help" onclick="alert('Guess if it is a Cat or a Girl under the blur!')">?</button>
+          <div class="currency-pill">
+            <span class="cur-item">⚡ <span id="energy">12</span></span>
+            <span class="cur-item">🪙 <span id="coins">450</span></span>
+          </div>
+        </div>
+      </div>
 
-  <div class="global-bar">
-    <span>🌍 Всего ответов: <b id="globalTotal">14 820</b></span>
-    <span>Угадали: <b id="globalRate">54%</b></span>
-  </div>
-
-  <div class="card-wrap" id="cardWrap">
-    <div class="badge-18" id="badge18" style="display: none;">18+</div>
-    <div class="question-badge" id="qBadge">?</div>
-    <img id="cardImg" class="card-img blurred" alt="Кто здесь?" />
-    <div class="result-banner" id="resultBanner"></div>
-  </div>
-
-  <div class="controls">
-    <div class="prompt-text" id="promptText">Кто скрывается под размытием?</div>
-    <div class="btn-row" id="guessButtons">
-      <button class="btn-cat" onclick="makeGuess('cat')">🐱 Котик</button>
-      <button class="btn-girl" onclick="makeGuess('girl')">👙 Девушка</button>
+      <!-- Глобальная статистика -->
+      <div class="global-bar">
+        GLOBAL GUESSES: <b id="globalTotal">1,420,530</b> &nbsp;|&nbsp; 🐱 Cats: <b>52%</b> vs 👩 Girls: <b>48%</b>
+      </div>
     </div>
-    <button class="btn-next" id="nextBtn" onclick="nextCard()">Дальше →</button>
+
+    <!-- Карточка -->
+    <div class="card-area">
+      <div class="card-wrap" id="cardWrap">
+        <div class="badge-18" id="badge18">🔥 18+</div>
+        <div class="q-ring-outer" id="qRing">
+          <div class="q-ring-inner">?</div>
+        </div>
+        <img id="cardImg" class="card-img blurred" alt="Blur card" />
+        <div class="result-toast" id="resultToast"></div>
+      </div>
+    </div>
+
+    <div>
+      <!-- Управление -->
+      <div class="controls">
+        <div class="prompt" id="promptText">Who is this? Tap to guess:</div>
+        <div class="btn-row" id="guessButtons">
+          <button class="btn btn-cat" onclick="makeGuess('cat')">🐱 CAT</button>
+          <button class="btn btn-girl" onclick="makeGuess('girl')">👩 GIRL</button>
+        </div>
+        <button class="btn btn-next" id="nextBtn" onclick="nextCard()">NEXT CARD →</button>
+      </div>
+
+      <!-- Полоса серии -->
+      <div class="streak-bar">
+        <div class="streak-label">Streak: 🔥 <b id="streak">7</b></div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="streak-count"><span id="goalCurrent">7</span> / 10</div>
+      </div>
+
+      <!-- Нижний таб-бар -->
+      <nav class="tabbar">
+        <button class="tab active" onclick="setTab(this)">
+          <span class="icon">🎮</span>
+          <span>Play</span>
+        </button>
+        <button class="tab" onclick="setTab(this)">
+          <span class="icon">📊</span>
+          <span>Stats</span>
+        </button>
+        <button class="tab" onclick="setTab(this)">
+          <span class="icon">🏆</span>
+          <span>Leaderboard</span>
+        </button>
+        <button class="tab" onclick="setTab(this)">
+          <span class="icon">🛒</span>
+          <span>Shop</span>
+        </button>
+      </nav>
+    </div>
   </div>
 
   <script>
@@ -238,9 +459,10 @@
     if (tg) {
       tg.ready();
       tg.expand();
+      tg.setHeaderColor?.("#131720");
+      tg.setBackgroundColor?.("#131720");
     }
 
-    // Генератор тестовых SVG-карточек (замени url на реальные картинки для теста)
     function makeMockSvg(label, bg1, bg2, shapeColor) {
       const svg = `
         <svg xmlns="http://www.w3.org/2000/svg" width="600" height="750" viewBox="0 0 600 750">
@@ -251,36 +473,45 @@
             </linearGradient>
           </defs>
           <rect width="600" height="750" fill="url(#g)"/>
-          <ellipse cx="300" cy="410" rx="145" ry="190" fill="${shapeColor}" opacity="0.85"/>
-          <circle cx="300" cy="220" r="85" fill="${shapeColor}" opacity="0.9"/>
-          <text x="300" y="670" font-family="sans-serif" font-size="36" font-weight="bold" fill="#ffffff" text-anchor="middle">${label}</text>
+          <ellipse cx="300" cy="400" rx="165" ry="185" fill="${shapeColor}" opacity="0.82"/>
+          <circle cx="290" cy="240" r="88" fill="${shapeColor}" opacity="0.9"/>
+          <text x="300" y="670" font-family="sans-serif" font-size="34" font-weight="bold" fill="#ffffff" text-anchor="middle">${label}</text>
         </svg>`;
       return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     }
 
+    // Замени url на свои реальные/сгенерированные картинки
     const CARDS = [
-      { type: "cat", is18: false, guessPct: 61, url: makeMockSvg("🐱 РЫЖИЙ КОТ", "#d97736", "#5c2e14", "#f7b267") },
-      { type: "girl", is18: true,  guessPct: 43, url: makeMockSvg("👙 ПЛЯЖНЫЙ КАДР", "#e29578", "#6d3b47", "#ffcdb2") },
-      { type: "cat", is18: true,  guessPct: 38, url: makeMockSvg("🐱 СФИНКС БЕЗ ШЕРСТИ", "#d4a373", "#6b4f3b", "#faedcd") },
-      { type: "girl", is18: false, guessPct: 57, url: makeMockSvg("👙 ЛЕТНИЙ ВАЙБ", "#4ea8de", "#1d3557", "#f4a261") },
-      { type: "cat", is18: false, guessPct: 72, url: makeMockSvg("🐱 ЧЁРНЫЙ ПУШИСТИК", "#2b2d42", "#12131a", "#8d99ae") },
-      { type: "girl", is18: true,  guessPct: 49, url: makeMockSvg("👙 БАССЕЙН", "#00b4d8", "#03045e", "#ffb4a2") }
+      { type: "cat",  is18: true,  pct: 52, url: makeMockSvg("CAT",  "#c8b6a6", "#5e5045", "#4a3f35") },
+      { type: "girl", is18: true,  pct: 48, url: makeMockSvg("GIRL", "#e29578", "#6d3b47", "#ffcdb2") },
+      { type: "cat",  is18: false, pct: 64, url: makeMockSvg("CAT",  "#d4a373", "#5c3d2e", "#faedcd") },
+      { type: "girl", is18: false, pct: 59, url: makeMockSvg("GIRL", "#4ea8de", "#1d3557", "#f4a261") }
     ];
 
     let currentIndex = -1;
-    let streak = 0;
-    let correctCount = 0;
-    let totalCount = 0;
-    let globalTotal = 14820;
+    let streak = 7;
+    let energy = 12;
+    let coins = 450;
+    let globalTotal = 1420530;
     let answered = false;
 
     const cardImg = document.getElementById("cardImg");
     const badge18 = document.getElementById("badge18");
-    const qBadge = document.getElementById("qBadge");
-    const resultBanner = document.getElementById("resultBanner");
+    const qRing = document.getElementById("qRing");
+    const resultToast = document.getElementById("resultToast");
     const guessButtons = document.getElementById("guessButtons");
     const nextBtn = document.getElementById("nextBtn");
     const promptText = document.getElementById("promptText");
+
+    function updateHud() {
+      const goalVal = Math.min(streak % 10 === 0 && streak > 0 ? 10 : streak % 10, 10);
+      document.getElementById("streak").textContent = streak;
+      document.getElementById("goalCurrent").textContent = goalVal;
+      document.getElementById("progressFill").style.width = `${goalVal * 10}%`;
+      document.getElementById("energy").textContent = energy;
+      document.getElementById("coins").textContent = coins;
+      document.getElementById("globalTotal").textContent = globalTotal.toLocaleString("en-US");
+    }
 
     function nextCard() {
       answered = false;
@@ -294,12 +525,12 @@
       cardImg.classList.add("blurred");
       cardImg.src = card.url;
 
-      badge18.style.display = card.is18 ? "block" : "none";
-      qBadge.classList.remove("hidden");
-      resultBanner.classList.remove("show");
+      badge18.style.display = card.is18 ? "flex" : "none";
+      qRing.classList.remove("hidden");
+      resultToast.classList.remove("show");
       guessButtons.style.display = "grid";
       nextBtn.classList.remove("show");
-      promptText.textContent = "Кто скрывается под размытием?";
+      promptText.textContent = "Who is this? Tap to guess:";
     }
 
     function makeGuess(choice) {
@@ -307,13 +538,14 @@
       answered = true;
 
       const card = CARDS[currentIndex];
-      const isCorrect = choice === card.type;
+      const ok = choice === card.type;
 
-      totalCount++;
       globalTotal++;
-      if (isCorrect) {
-        correctCount++;
+      if (energy > 0) energy--;
+
+      if (ok) {
         streak++;
+        coins += 15;
         tg?.HapticFeedback?.notificationOccurred("success");
       } else {
         streak = 0;
@@ -321,22 +553,27 @@
       }
 
       cardImg.classList.remove("blurred");
-      qBadge.classList.add("hidden");
+      qRing.classList.add("hidden");
       guessButtons.style.display = "none";
       nextBtn.classList.add("show");
 
-      const who = card.type === "cat" ? "котик 🐱" : "девушка 👙";
-      resultBanner.innerHTML = isCorrect
-        ? `✅ В точку! Это ${who}. Угадали ${card.guessPct}% игроков`
-        : `❌ Мимо! Это ${who}. Угадали ${card.guessPct}% игроков`;
-      resultBanner.classList.add("show");
-      promptText.textContent = "Нажми «Дальше», чтобы продолжить";
+      const who = card.type === "cat" ? "CAT 🐱" : "GIRL 👩";
+      resultToast.textContent = ok
+        ? `✅ Correct! It's a ${who} • ${card.pct}% guessed right`
+        : `❌ Nope! It's a ${who} • ${card.pct}% guessed right`;
+      resultToast.classList.add("show");
+      promptText.textContent = "Tap next to keep going:";
 
-      document.getElementById("streak").textContent = streak;
-      document.getElementById("score").textContent = `${correctCount}/${totalCount}`;
-      document.getElementById("globalTotal").textContent = globalTotal.toLocaleString("ru-RU");
+      updateHud();
     }
 
+    function setTab(el) {
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      el.classList.add("active");
+      tg?.HapticFeedback?.selectionChanged();
+    }
+
+    updateHud();
     nextCard();
   </script>
 </body>
