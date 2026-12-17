@@ -17,6 +17,9 @@
       --orange-2: #f4724f;
       --pink-1: #ff79b0;
       --pink-2: #d9468f;
+      --blue-1: #4b8dff;
+      --blue-2: #2563eb;
+      --green: #22c55e;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
@@ -61,11 +64,32 @@
       border-bottom: 1px solid var(--border);
     }
 
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .logo {
       font-size: 24px;
       font-weight: 800;
       letter-spacing: 0.8px;
       color: #ffffff;
+    }
+
+    .vip-tag {
+      display: none;
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #131720;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+    }
+
+    .vip-tag.active {
+      display: inline-block;
     }
 
     .header-right {
@@ -96,18 +120,18 @@
       padding: 6px 12px;
       display: flex;
       align-items: center;
-      gap: 12px;
-      font-size: 14px;
+      gap: 11px;
+      font-size: 13px;
       font-weight: 700;
     }
 
     .cur-item {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
     }
 
-    /* Глобальная статистика — без обрезания на узких экранах */
+    /* Глобальная статистика */
     .global-bar {
       margin-top: 10px;
       background: linear-gradient(180deg, #1d2330 0%, #171c26 100%);
@@ -141,13 +165,26 @@
       gap: 3px;
     }
 
-    /* Основная карточка */
+    /* Контентная область вкладок */
+    .view {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+    }
+
+    .view.active {
+      display: flex;
+    }
+
+    /* PLAY VIEW */
     .card-area {
       flex: 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 12px 0;
+      margin: 10px 0;
       min-height: 0;
     }
 
@@ -155,7 +192,7 @@
       position: relative;
       width: 100%;
       height: 100%;
-      max-height: 410px;
+      max-height: 390px;
       border-radius: 20px;
       overflow: hidden;
       background: #232836;
@@ -170,7 +207,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: filter 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: filter 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .card-img.blurred {
@@ -197,7 +234,29 @@
       gap: 4px;
     }
 
-    /* Стеклянный круг с ? по центру */
+    .shield-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 4;
+      background: rgba(34, 197, 94, 0.22);
+      border: 1px solid rgba(34, 197, 94, 0.55);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #86efac;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .shield-badge.active {
+      display: flex;
+    }
+
     .q-ring-outer {
       position: absolute;
       z-index: 3;
@@ -241,7 +300,7 @@
       left: 12px;
       right: 12px;
       z-index: 4;
-      background: rgba(16, 20, 29, 0.88);
+      background: rgba(16, 20, 29, 0.9);
       border: 1px solid rgba(255, 255, 255, 0.12);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -260,16 +319,15 @@
       transform: translateY(0);
     }
 
-    /* Кнопки выбора */
     .controls {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
     .prompt {
       text-align: center;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 800;
       letter-spacing: 0.4px;
       text-transform: uppercase;
@@ -285,8 +343,8 @@
     .btn {
       border: none;
       border-radius: 14px;
-      height: 52px;
-      font-size: 18px;
+      height: 50px;
+      font-size: 17px;
       font-weight: 800;
       color: #fff;
       cursor: pointer;
@@ -294,7 +352,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: transform 0.1s ease, filter 0.15s ease;
+      transition: transform 0.1s ease, opacity 0.15s ease;
     }
 
     .btn:active {
@@ -314,7 +372,7 @@
     .btn-next {
       width: 100%;
       display: none;
-      background: linear-gradient(135deg, #4b8dff, #2563eb);
+      background: linear-gradient(135deg, var(--blue-1), var(--blue-2));
       box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
     }
 
@@ -322,10 +380,9 @@
       display: flex;
     }
 
-    /* Прогресс серии (Streak) */
     .streak-bar {
-      margin-top: 4px;
-      margin-bottom: 10px;
+      margin-top: 6px;
+      margin-bottom: 8px;
       display: flex;
       align-items: center;
       gap: 12px;
@@ -351,7 +408,7 @@
 
     .progress-fill {
       height: 100%;
-      width: 70%;
+      width: 0%;
       border-radius: 999px;
       background: linear-gradient(90deg, #ff7e47, #ffae52);
       transition: width 0.35s ease;
@@ -361,6 +418,182 @@
       color: #b7c0d1;
       font-weight: 600;
       white-space: nowrap;
+    }
+
+    /* Вторичные экраны (Stats, Leaderboard, Shop) */
+    .panel {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .panel-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0 0 2px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stat-val {
+      font-size: 22px;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .list-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .list-row.me {
+      border-color: rgba(75, 141, 255, 0.6);
+      background: rgba(75, 141, 255, 0.12);
+    }
+
+    .row-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .rank-num {
+      width: 24px;
+      font-weight: 800;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .row-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .row-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .row-badge {
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .buy-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, var(--blue-1), var(--blue-2));
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .buy-btn.star {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+    }
+
+    .buy-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Модалка спасения серии / нехватки энергии */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(7, 9, 14, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 360px;
+      background: #1b212e;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .modal-title {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .modal-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .modal-btn {
+      width: 100%;
+      height: 44px;
+      border: none;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .modal-btn.ad {
+      background: linear-gradient(135deg, #22c55e, #15803d);
+    }
+
+    .modal-btn.stars {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+    }
+
+    .modal-btn.ghost {
+      background: var(--surface-soft);
+      color: #cbd5e1;
+      height: 38px;
+      font-size: 13px;
     }
 
     /* Нижний таб-бар */
@@ -396,12 +629,16 @@
 <body>
   <!-- Единый набор векторных иконок -->
   <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="ico-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="#facc15" stroke="#facc15"/>
+    <symbol id="ico-bolt" viewBox="0 0 24 24" fill="none">
+      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="#facc15"/>
     </symbol>
-    <symbol id="ico-coin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <circle cx="12" cy="12" r="9" fill="#f59e0b" stroke="#fbbf24"/>
-      <circle cx="12" cy="12" r="5.5" stroke="#fef3c7" stroke-width="1.4" opacity="0.75"/>
+    <symbol id="ico-coin" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="12" r="9" fill="#f59e0b" stroke="#fbbf24" stroke-width="2"/>
+      <circle cx="12" cy="12" r="5" stroke="#fef3c7" stroke-width="1.3" opacity="0.75"/>
+    </symbol>
+    <symbol id="ico-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/>
+      <path d="M9.5 12l2 2 3.5-3.5"/>
     </symbol>
     <symbol id="ico-flame" viewBox="0 0 24 24" fill="currentColor">
       <path d="M12.5 2.5c.4 3.2-1.5 5.1-3.1 6.8-1.3 1.4-2.4 2.7-2.4 5a5.5 5.5 0 0 0 11 0c0-2.6-1.4-4.6-2.9-6.2-.5-.5-1-.9-1.4-1.3-.3 1.1-.8 1.9-1.2 2.4-.5-2.6.2-5.1 0-9.1Z" fill="#ff7b47"/>
@@ -443,17 +680,24 @@
     <div>
       <!-- Шапка -->
       <div class="header">
-        <div class="logo">BLUR</div>
+        <div class="logo-wrap">
+          <div class="logo">BLUR</div>
+          <span class="vip-tag" id="vipTag">VIP</span>
+        </div>
         <div class="header-right">
-          <button class="icon-help" onclick="alert('Guess if it is a Cat or a Girl under the blur!')">?</button>
+          <button class="icon-help" onclick="alert('Tap CAT or GIRL under the blur. Miss without a shield and your streak breaks!')">?</button>
           <div class="currency-pill">
-            <span class="cur-item">
-              <svg class="svg-icon" width="16" height="16"><use href="#ico-bolt"/></svg>
+            <span class="cur-item" title="Shields">
+              <svg class="svg-icon" width="15" height="15" style="color:#4ade80"><use href="#ico-shield"/></svg>
+              <span id="shields">0</span>
+            </span>
+            <span class="cur-item" title="Energy">
+              <svg class="svg-icon" width="15" height="15"><use href="#ico-bolt"/></svg>
               <span id="energy">12</span>
             </span>
-            <span class="cur-item">
-              <svg class="svg-icon" width="16" height="16"><use href="#ico-coin"/></svg>
-              <span id="coins">450</span>
+            <span class="cur-item" title="Coins">
+              <svg class="svg-icon" width="15" height="15"><use href="#ico-coin"/></svg>
+              <span id="coins">100</span>
             </span>
           </div>
         </div>
@@ -465,81 +709,194 @@
         <span class="global-sep">|</span>
         <span class="global-side">
           <svg class="svg-icon" width="13" height="13" style="color:#ff9a62"><use href="#ico-cat"/></svg>
-          Cats: <b>52%</b>
+          Cats: <b id="catsPct">52%</b>
         </span>
         <span>vs</span>
         <span class="global-side">
           <svg class="svg-icon" width="13" height="13" style="color:#ff79b0"><use href="#ico-girl"/></svg>
-          Girls: <b>48%</b>
+          Girls: <b id="girlsPct">48%</b>
         </span>
       </div>
     </div>
 
-    <!-- Карточка -->
-    <div class="card-area">
-      <div class="card-wrap" id="cardWrap">
-        <div class="badge-18" id="badge18">
-          <svg class="svg-icon" width="14" height="14"><use href="#ico-flame"/></svg>
-          <span>18+</span>
+    <!-- ВКЛАДКА 1: PLAY -->
+    <div class="view active" id="view-play">
+      <div class="card-area">
+        <div class="card-wrap" id="cardWrap">
+          <div class="shield-badge" id="shieldBadge">
+            <svg class="svg-icon" width="13" height="13"><use href="#ico-shield"/></svg>
+            <span>SHIELD ON</span>
+          </div>
+          <div class="badge-18" id="badge18">
+            <svg class="svg-icon" width="14" height="14"><use href="#ico-flame"/></svg>
+            <span>18+</span>
+          </div>
+          <div class="q-ring-outer" id="qRing">
+            <div class="q-ring-inner">?</div>
+          </div>
+          <img id="cardImg" class="card-img blurred" alt="Blur card" />
+          <div class="result-toast" id="resultToast"></div>
         </div>
-        <div class="q-ring-outer" id="qRing">
-          <div class="q-ring-inner">?</div>
+      </div>
+
+      <div>
+        <div class="controls">
+          <div class="prompt" id="promptText">Who is this? Tap to guess:</div>
+          <div class="btn-row" id="guessButtons">
+            <button class="btn btn-cat" onclick="makeGuess('cat')">
+              <svg class="svg-icon" width="20" height="20"><use href="#ico-cat"/></svg>
+              <span>CAT</span>
+            </button>
+            <button class="btn btn-girl" onclick="makeGuess('girl')">
+              <svg class="svg-icon" width="20" height="20"><use href="#ico-girl"/></svg>
+              <span>GIRL</span>
+            </button>
+          </div>
+          <button class="btn btn-next" id="nextBtn" onclick="nextCard()">NEXT CARD →</button>
         </div>
-        <img id="cardImg" class="card-img blurred" alt="Blur card" />
-        <div class="result-toast" id="resultToast"></div>
+
+        <div class="streak-bar">
+          <div class="streak-label">
+            <span>Streak:</span>
+            <svg class="svg-icon" width="16" height="16"><use href="#ico-flame"/></svg>
+            <b id="streak">0</b>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="streak-count"><span id="goalCurrent">0</span> / 10</div>
+        </div>
       </div>
     </div>
 
-    <div>
-      <!-- Управление -->
-      <div class="controls">
-        <div class="prompt" id="promptText">Who is this? Tap to guess:</div>
-        <div class="btn-row" id="guessButtons">
-          <button class="btn btn-cat" onclick="makeGuess('cat')">
-            <svg class="svg-icon" width="20" height="20"><use href="#ico-cat"/></svg>
-            <span>CAT</span>
-          </button>
-          <button class="btn btn-girl" onclick="makeGuess('girl')">
-            <svg class="svg-icon" width="20" height="20"><use href="#ico-girl"/></svg>
-            <span>GIRL</span>
-          </button>
+    <!-- ВКЛАДКА 2: STATS -->
+    <div class="view" id="view-stats">
+      <div class="panel">
+        <div class="panel-title">Your Stats</div>
+        <div class="grid-2">
+          <div class="stat-card">
+            <div class="stat-label">ACCURACY</div>
+            <div class="stat-val" id="stAccuracy">0%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">BEST STREAK</div>
+            <div class="stat-val" id="stBestStreak">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">TOTAL GUESSES</div>
+            <div class="stat-val" id="stTotal">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">STREAKS SAVED</div>
+            <div class="stat-val" id="stSaved">0</div>
+          </div>
         </div>
-        <button class="btn btn-next" id="nextBtn" onclick="nextCard()">NEXT CARD →</button>
-      </div>
 
-      <!-- Полоса серии -->
-      <div class="streak-bar">
-        <div class="streak-label">
-          <span>Streak:</span>
-          <svg class="svg-icon" width="16" height="16"><use href="#ico-flame"/></svg>
-          <b id="streak">7</b>
+        <div class="list-row">
+          <div>
+            <div class="row-title">Cats accuracy</div>
+            <div class="row-sub" id="stCatSub">0 / 0 right</div>
+          </div>
+          <div class="row-badge" style="color:#ff9a62" id="stCatPct">—</div>
         </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="progressFill"></div>
-        </div>
-        <div class="streak-count"><span id="goalCurrent">7</span> / 10</div>
-      </div>
 
-      <!-- Нижний таб-бар -->
-      <nav class="tabbar">
-        <button class="tab active" onclick="setTab(this)">
-          <svg class="svg-icon" width="22" height="22"><use href="#ico-play"/></svg>
-          <span>Play</span>
-        </button>
-        <button class="tab" onclick="setTab(this)">
-          <svg class="svg-icon" width="22" height="22"><use href="#ico-stats"/></svg>
-          <span>Stats</span>
-        </button>
-        <button class="tab" onclick="setTab(this)">
-          <svg class="svg-icon" width="22" height="22"><use href="#ico-trophy"/></svg>
-          <span>Leaderboard</span>
-        </button>
-        <button class="tab" onclick="setTab(this)">
-          <svg class="svg-icon" width="22" height="22"><use href="#ico-shop"/></svg>
-          <span>Shop</span>
-        </button>
-      </nav>
+        <div class="list-row">
+          <div>
+            <div class="row-title">Girls accuracy</div>
+            <div class="row-sub" id="stGirlSub">0 / 0 right</div>
+          </div>
+          <div class="row-badge" style="color:#ff79b0" id="stGirlPct">—</div>
+        </div>
+
+        <div class="list-row">
+          <div>
+            <div class="row-title">Deck progress</div>
+            <div class="row-sub" id="stDeckSub">0 seen in current cycle</div>
+          </div>
+          <div class="row-badge" id="stDeckPct">0%</div>
+        </div>
+      </div>
     </div>
+
+    <!-- ВКЛАДКА 3: LEADERBOARD -->
+    <div class="view" id="view-leaderboard">
+      <div class="panel">
+        <div class="panel-title">Top Streaks</div>
+        <div id="leaderboardList" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+    </div>
+
+    <!-- ВКЛАДКА 4: SHOP -->
+    <div class="view" id="view-shop">
+      <div class="panel">
+        <div class="panel-title">Shop</div>
+
+        <div class="list-row">
+          <div>
+            <div class="row-title">🛡️ Miss Shield (+1)</div>
+            <div class="row-sub">Blocks 1 wrong guess without losing streak</div>
+          </div>
+          <button class="buy-btn" onclick="buyShield()">80 🪙</button>
+        </div>
+
+        <div class="list-row">
+          <div>
+            <div class="row-title">⚡ Energy Pack (+10)</div>
+            <div class="row-sub">Instant taps to keep playing</div>
+          </div>
+          <button class="buy-btn" onclick="buyEnergyCoins()">60 🪙</button>
+        </div>
+
+        <div class="list-row">
+          <div>
+            <div class="row-title">⚡ +25 Energy</div>
+            <div class="row-sub">Quick top-up via Telegram Stars</div>
+          </div>
+          <button class="buy-btn star" onclick="buyStarsPack('energy')">15 ⭐</button>
+        </div>
+
+        <div class="list-row">
+          <div>
+            <div class="row-title">🪙 +300 Coins</div>
+            <div class="row-sub">For shields & quick boosts</div>
+          </div>
+          <button class="buy-btn star" onclick="buyStarsPack('coins')">25 ⭐</button>
+        </div>
+
+        <div class="list-row">
+          <div>
+            <div class="row-title">👑 VIP (7 Days)</div>
+            <div class="row-sub" id="vipStatusText">Ad-free play + daily +10 ⚡</div>
+          </div>
+          <button class="buy-btn star" onclick="buyVip()">50 ⭐</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Нижний таб-бар -->
+    <nav class="tabbar">
+      <button class="tab active" data-tab="play" onclick="switchTab('play', this)">
+        <svg class="svg-icon" width="22" height="22"><use href="#ico-play"/></svg>
+        <span>Play</span>
+      </button>
+      <button class="tab" data-tab="stats" onclick="switchTab('stats', this)">
+        <svg class="svg-icon" width="22" height="22"><use href="#ico-stats"/></svg>
+        <span>Stats</span>
+      </button>
+      <button class="tab" data-tab="leaderboard" onclick="switchTab('leaderboard', this)">
+        <svg class="svg-icon" width="22" height="22"><use href="#ico-trophy"/></svg>
+        <span>Leaderboard</span>
+      </button>
+      <button class="tab" data-tab="shop" onclick="switchTab('shop', this)">
+        <svg class="svg-icon" width="22" height="22"><use href="#ico-shop"/></svg>
+        <span>Shop</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Модалка: спасение серии / нехватка энергии -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-box" id="modalBox"></div>
   </div>
 
   <script>
@@ -551,22 +908,20 @@
       tg.setBackgroundColor?.("#131720");
     }
 
-    // Автосборка списка карточек из папки img/
+    // Автосборка карточек из ./img/cat_001.jpg и ./img/girl_001.jpg
     function buildCards(catCount, girlCount, adultIds = new Set()) {
       const list = [];
-
       for (let i = 1; i <= catCount; i++) {
-        const num = String(i).padStart(3, "0"); // 001, 002...
+        const num = String(i).padStart(3, "0");
         const id = `cat_${num}`;
         list.push({
           id,
           type: "cat",
           is18: adultIds.has(id),
-          pct: 45 + ((i * 7) % 28), // временный % для теста
+          pct: 44 + ((i * 7) % 28),
           url: `./img/${id}.jpg`
         });
       }
-
       for (let i = 1; i <= girlCount; i++) {
         const num = String(i).padStart(3, "0");
         const id = `girl_${num}`;
@@ -574,105 +929,391 @@
           id,
           type: "girl",
           is18: adultIds.has(id),
-          pct: 42 + ((i * 11) % 30), // временный % для теста
+          pct: 42 + ((i * 11) % 30),
           url: `./img/${id}.jpg`
         });
       }
-
       return list;
     }
 
-	//Укажи реальное количество файлов и ID карточек с плашкой 18+
-    const ADULT_CARDS = new Set([
-      "gorl_001",
-      "cat_002"
-    ]);
-	
-	const CARDS = buildCards(5, 5, ADULT_CARDS); // сейчас по 1 файлу каждого типа; поменяешь числа на свои
+    const ADULT_CARDS = new Set(["girl_001", "cat_002"]);
+    // Поменяй числа (сколько котов, сколько девушек) под свои файлы в ./img/
+    const CARDS = buildCards(2, 2, ADULT_CARDS);
 
+    const FAKE_LEADERS = [
+      { name: "night_owl_99", streak: 27 },
+      { name: "blur_hunter",  streak: 19 },
+      { name: "cat_or_not",   streak: 14 },
+      { name: "moscow_fox",   streak: 11 },
+      { name: "tap_master",   streak: 8 }
+    ];
 
-    let currentIndex = -1;
-    let streak = 7;
-    let energy = 12;
-    let coins = 450;
-    let globalTotal = 1420530;
+    const STORAGE_KEY = "blur_miniapp_state_v1";
+
+    const defaultState = {
+      streak: 0,
+      bestStreak: 0,
+      energy: 12,
+      maxEnergy: 12,
+      coins: 120,
+      shields: 1,
+      vipUntil: 0,
+      totalGuesses: 0,
+      correctGuesses: 0,
+      catTotal: 0,
+      catRight: 0,
+      girlTotal: 0,
+      girlRight: 0,
+      streaksSaved: 0,
+      globalTotal: 1420530,
+      seenIds: [],
+      lastEnergyTick: Date.now()
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultState };
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaultState,
+          ...parsed,
+          seenIds: Array.isArray(parsed.seenIds) ? parsed.seenIds : []
+        };
+      } catch {
+        return { ...defaultState };
+      }
+    }
+
+    let state = loadState();
+    let currentCard = null;
     let answered = false;
+    let pendingMissStreak = 0;
 
-    const cardImg = document.getElementById("cardImg");
-    const badge18 = document.getElementById("badge18");
-    const qRing = document.getElementById("qRing");
-    const resultToast = document.getElementById("resultToast");
-    const guessButtons = document.getElementById("guessButtons");
-    const nextBtn = document.getElementById("nextBtn");
-    const promptText = document.getElementById("promptText");
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function isVipActive() {
+      return Date.now() < state.vipUntil;
+    }
+
+    function regenEnergy() {
+      const intervalMs = 10 * 60 * 1000; // +1 энергия каждые 10 минут
+      const now = Date.now();
+      if (state.energy < state.maxEnergy) {
+        const elapsed = now - (state.lastEnergyTick || now);
+        const gained = Math.floor(elapsed / intervalMs);
+        if (gained > 0) {
+          state.energy = Math.min(state.maxEnergy, state.energy + gained);
+          state.lastEnergyTick = now - (elapsed % intervalMs);
+        }
+      } else {
+        state.lastEnergyTick = now;
+      }
+    }
+
+    // Контролируемый рандом: сначала показываем неиспользованные карточки, потом сбрасываем цикл
+    function pickControlledCard() {
+      if (!CARDS.length) return null;
+
+      const validIds = new Set(CARDS.map(c => c.id));
+      state.seenIds = state.seenIds.filter(id => validIds.has(id));
+
+      let unseen = CARDS.filter(c => !state.seenIds.includes(c.id));
+      if (unseen.length === 0) {
+        state.seenIds = currentCard ? [currentCard.id] : [];
+        unseen = CARDS.filter(c => !state.seenIds.includes(c.id));
+        if (unseen.length === 0) unseen = CARDS;
+      }
+
+      const chosen = unseen[Math.floor(Math.random() * unseen.length)];
+      state.seenIds.push(chosen.id);
+      return chosen;
+    }
 
     function updateHud() {
-      const goalVal = Math.min(streak % 10 === 0 && streak > 0 ? 10 : streak % 10, 10);
-      document.getElementById("streak").textContent = streak;
+      regenEnergy();
+      document.getElementById("shields").textContent = state.shields;
+      document.getElementById("energy").textContent = state.energy;
+      document.getElementById("coins").textContent = state.coins;
+      document.getElementById("globalTotal").textContent = state.globalTotal.toLocaleString("en-US");
+
+      const vip = isVipActive();
+      document.getElementById("vipTag").classList.toggle("active", vip);
+      document.getElementById("vipStatusText").textContent = vip
+        ? "Active VIP • Ad-free play enabled"
+        : "Ad-free play for 7 days";
+
+      document.getElementById("shieldBadge").classList.toggle("active", state.shields > 0);
+
+      const goalVal = state.streak > 0 && state.streak % 10 === 0 ? 10 : state.streak % 10;
+      document.getElementById("streak").textContent = state.streak;
       document.getElementById("goalCurrent").textContent = goalVal;
       document.getElementById("progressFill").style.width = `${goalVal * 10}%`;
-      document.getElementById("energy").textContent = energy;
-      document.getElementById("coins").textContent = coins;
-      document.getElementById("globalTotal").textContent = globalTotal.toLocaleString("en-US");
     }
 
     function nextCard() {
+      regenEnergy();
+      if (state.energy <= 0) {
+        openNoEnergyModal();
+        return;
+      }
+
+      currentCard = pickControlledCard();
+      if (!currentCard) return;
+
       answered = false;
-      let nextIdx;
-      do {
-        nextIdx = Math.floor(Math.random() * CARDS.length);
-      } while (nextIdx === currentIndex && CARDS.length > 1);
-      currentIndex = nextIdx;
-
-      const card = CARDS[currentIndex];
+      const cardImg = document.getElementById("cardImg");
       cardImg.classList.add("blurred");
-      cardImg.src = card.url;
+      cardImg.onerror = () => {
+        // Если файла нет в папке, мягко пропускаем на следующую карточку
+        if (CARDS.length > 1) {
+          currentCard = pickControlledCard();
+          cardImg.src = currentCard.url;
+        }
+      };
+      cardImg.src = currentCard.url;
 
-      badge18.style.display = card.is18 ? "flex" : "none";
-      qRing.classList.remove("hidden");
-      resultToast.classList.remove("show");
-      guessButtons.style.display = "grid";
-      nextBtn.classList.remove("show");
-      promptText.textContent = "Who is this? Tap to guess:";
+      document.getElementById("badge18").style.display = currentCard.is18 ? "flex" : "none";
+      document.getElementById("qRing").classList.remove("hidden");
+      document.getElementById("resultToast").classList.remove("show");
+      document.getElementById("guessButtons").style.display = "grid";
+      document.getElementById("nextBtn").classList.remove("show");
+      document.getElementById("promptText").textContent = "Who is this? Tap to guess:";
+
+      updateHud();
+      saveState();
     }
 
     function makeGuess(choice) {
-      if (answered) return;
+      if (answered || !currentCard) return;
       answered = true;
 
-      const card = CARDS[currentIndex];
-      const ok = choice === card.type;
+      if (state.energy > 0) state.energy--;
+      state.totalGuesses++;
+      state.globalTotal++;
 
-      globalTotal++;
-      if (energy > 0) energy--;
+      const isCat = currentCard.type === "cat";
+      if (isCat) state.catTotal++;
+      else state.girlTotal++;
+
+      const ok = choice === currentCard.type;
+      const toast = document.getElementById("resultToast");
+
+      document.getElementById("cardImg").classList.remove("blurred");
+      document.getElementById("qRing").classList.add("hidden");
+      document.getElementById("guessButtons").style.display = "none";
+      document.getElementById("nextBtn").classList.add("show");
+      document.getElementById("promptText").textContent = "Tap next to keep going:";
+
+      const whoLabel = isCat ? "CAT" : "GIRL";
 
       if (ok) {
-        streak++;
-        coins += 15;
+        state.correctGuesses++;
+        if (isCat) state.catRight++;
+        else state.girlRight++;
+
+        state.streak++;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+
+        const milestoneBonus = state.streak % 10 === 0 ? 40 : 0;
+        const earned = 10 + milestoneBonus;
+        state.coins += earned;
+
         tg?.HapticFeedback?.notificationOccurred("success");
+        toast.textContent = milestoneBonus
+          ? `✅ +${earned} 🪙 (10-streak bonus!) • It's ${whoLabel} (${currentCard.pct}% right)`
+          : `✅ +${earned} 🪙 • It's ${whoLabel} (${currentCard.pct}% right)`;
       } else {
-        streak = 0;
-        tg?.HapticFeedback?.notificationOccurred("error");
+        // Промах: проверяем щит
+        if (state.shields > 0) {
+          state.shields--;
+          tg?.HapticFeedback?.notificationOccurred("warning");
+          toast.textContent = `🛡️ Shield saved your ${state.streak} streak! It's ${whoLabel}`;
+        } else {
+          const lostStreak = state.streak;
+          state.streak = 0;
+          tg?.HapticFeedback?.notificationOccurred("error");
+          toast.textContent = `❌ Miss! It's ${whoLabel} (${currentCard.pct}% right)`;
+
+          if (lostStreak >= 1) {
+            pendingMissStreak = lostStreak;
+            setTimeout(() => openSaveStreakModal(lostStreak), 420);
+          }
+        }
       }
 
-      cardImg.classList.remove("blurred");
-      qRing.classList.add("hidden");
-      guessButtons.style.display = "none";
-      nextBtn.classList.add("show");
-
-      const who = card.type === "cat" ? "CAT" : "GIRL";
-      resultToast.textContent = ok
-        ? `Correct! It's a ${who} • ${card.pct}% guessed right`
-        : `Nope! It's a ${who} • ${card.pct}% guessed right`;
-      resultToast.classList.add("show");
-      promptText.textContent = "Tap next to keep going:";
-
+      toast.classList.add("show");
       updateHud();
+      saveState();
     }
 
-    function setTab(el) {
+    function openSaveStreakModal(lostStreak) {
+      const box = document.getElementById("modalBox");
+      box.innerHTML = `
+        <div class="modal-title">🔥 Streak Lost at ${lostStreak}!</div>
+        <div class="modal-desc">Keep your <b>${lostStreak}</b> streak alive and jump straight to the next card.</div>
+        ${isVipActive() ? "" : `<button class="modal-btn ad" onclick="saveStreakWithAd()">▶ Save via Ad (Free for VIP)</button>`}
+        <button class="modal-btn stars" onclick="saveStreakWithStars()">⭐ Save with 10 Stars</button>
+        <button class="modal-btn ghost" onclick="closeModal()">Start from 0</button>
+      `;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function openNoEnergyModal() {
+      const box = document.getElementById("modalBox");
+      box.innerHTML = `
+        <div class="modal-title">⚡ Out of Energy</div>
+        <div class="modal-desc">Energy regenerates over time, or you can grab +10 ⚡ right now.</div>
+        <button class="modal-btn ad" onclick="refillEnergyAd()">▶ +10 Energy (Ad)</button>
+        <button class="modal-btn stars" onclick="buyStarsPack('energy'); closeModal();">⭐ +25 Energy (15 Stars)</button>
+        <button class="modal-btn ghost" onclick="closeModal()">Close</button>
+      `;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    }
+
+    function saveStreakWithAd() {
+      // Здесь подключается реальный Rewarded Ad SDK; в прототипе имитируем успешный просмотр
+      state.streak = pendingMissStreak;
+      if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+      state.streaksSaved++;
+      if (state.energy <= 0) state.energy = 3;
+      closeModal();
+      updateHud();
+      saveState();
+      nextCard();
+    }
+
+    function saveStreakWithStars() {
+      // В продакшене здесь вызывается tg.openInvoice(...) под Telegram Stars
+      state.streak = pendingMissStreak;
+      if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+      state.streaksSaved++;
+      if (state.energy <= 0) state.energy = 3;
+      closeModal();
+      updateHud();
+      saveState();
+      nextCard();
+    }
+
+    function refillEnergyAd() {
+      state.energy = Math.min(state.maxEnergy + 10, state.energy + 10);
+      closeModal();
+      updateHud();
+      saveState();
+      nextCard();
+    }
+
+    function buyShield() {
+      if (state.coins < 80) {
+        alert("Not enough coins (need 80 🪙)");
+        return;
+      }
+      state.coins -= 80;
+      state.shields++;
+      tg?.HapticFeedback?.notificationOccurred("success");
+      updateHud();
+      saveState();
+    }
+
+    function buyEnergyCoins() {
+      if (state.coins < 60) {
+        alert("Not enough coins (need 60 🪙)");
+        return;
+      }
+      state.coins -= 60;
+      state.energy += 10;
+      tg?.HapticFeedback?.notificationOccurred("success");
+      updateHud();
+      saveState();
+    }
+
+    function buyStarsPack(kind) {
+      if (kind === "energy") {
+        state.energy += 25;
+      } else if (kind === "coins") {
+        state.coins += 300;
+      }
+      tg?.HapticFeedback?.notificationOccurred("success");
+      updateHud();
+      saveState();
+    }
+
+    function buyVip() {
+      const weekMs = 7 * 24 * 60 * 60 * 1000;
+      const baseTime = Math.max(Date.now(), state.vipUntil || 0);
+      state.vipUntil = baseTime + weekMs;
+      state.energy += 10;
+      tg?.HapticFeedback?.notificationOccurred("success");
+      updateHud();
+      saveState();
+    }
+
+    function renderStats() {
+      const acc = state.totalGuesses > 0
+        ? Math.round((state.correctGuesses / state.totalGuesses) * 100)
+        : 0;
+      document.getElementById("stAccuracy").textContent = `${acc}%`;
+      document.getElementById("stBestStreak").textContent = state.bestStreak;
+      document.getElementById("stTotal").textContent = state.totalGuesses;
+      document.getElementById("stSaved").textContent = state.streaksSaved;
+
+      const catPct = state.catTotal > 0 ? `${Math.round((state.catRight / state.catTotal) * 100)}%` : "—";
+      const girlPct = state.girlTotal > 0 ? `${Math.round((state.girlRight / state.girlTotal) * 100)}%` : "—";
+      document.getElementById("stCatPct").textContent = catPct;
+      document.getElementById("stGirlPct").textContent = girlPct;
+      document.getElementById("stCatSub").textContent = `${state.catRight} / ${state.catTotal} right`;
+      document.getElementById("stGirlSub").textContent = `${state.girlRight} / ${state.girlTotal} right`;
+
+      const seenCount = Math.min(state.seenIds.length, CARDS.length);
+      const deckPct = CARDS.length > 0 ? Math.round((seenCount / CARDS.length) * 100) : 0;
+      document.getElementById("stDeckSub").textContent = `${seenCount} / ${CARDS.length} seen in current cycle`;
+      document.getElementById("stDeckPct").textContent = `${deckPct}%`;
+    }
+
+    function renderLeaderboard() {
+      const userName = tg?.initDataUnsafe?.user?.username
+        ? `@${tg.initDataUnsafe.user.username}`
+        : "You";
+
+      const combined = [
+        ...FAKE_LEADERS.map(item => ({ ...item, isMe: false })),
+        { name: userName, streak: state.bestStreak, isMe: true }
+      ].sort((a, b) => b.streak - a.streak);
+
+      const container = document.getElementById("leaderboardList");
+      container.innerHTML = combined.map((row, idx) => `
+        <div class="list-row ${row.isMe ? "me" : ""}">
+          <div class="row-left">
+            <div class="rank-num">#${idx + 1}</div>
+            <div>
+              <div class="row-title">${row.name}</div>
+              <div class="row-sub">${row.isMe ? "Your best streak" : "Top player"}</div>
+            </div>
+          </div>
+          <div class="row-badge">🔥 ${row.streak}</div>
+        </div>
+      `).join("");
+    }
+
+    function switchTab(tabName, el) {
       document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
       el.classList.add("active");
+
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById(`view-${tabName}`).classList.add("active");
+
+      if (tabName === "stats") renderStats();
+      if (tabName === "leaderboard") renderLeaderboard();
+      if (tabName === "play") updateHud();
+
       tg?.HapticFeedback?.selectionChanged();
     }
 
