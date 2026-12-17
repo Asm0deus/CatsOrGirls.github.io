@@ -836,7 +836,7 @@
             <div class="row-title">🛡️ Miss Shield (+1)</div>
             <div class="row-sub">Blocks 1 wrong guess without losing streak</div>
           </div>
-          <button class="buy-btn" onclick="buyShield()">80 🪙</button>
+          <button class="buy-btn" onclick="buyShield()">80 <svg class="svg-icon" width="14" height="14"><use href="#ico-coin"/></svg></button>
         </div>
 
         <div class="list-row">
@@ -844,7 +844,7 @@
             <div class="row-title">⚡ Energy Pack (+10)</div>
             <div class="row-sub">Instant taps to keep playing</div>
           </div>
-          <button class="buy-btn" onclick="buyEnergyCoins()">60 🪙</button>
+          <button class="buy-btn" onclick="buyEnergyCoins()">60 <svg class="svg-icon" width="14" height="14"><use href="#ico-coin"/></svg></button>
         </div>
 
         <div class="list-row">
@@ -908,6 +908,10 @@
       tg.setBackgroundColor?.("#131720");
     }
 
+	function coinHtml(size = 14) {
+	  return `<svg class="svg-icon" width="${size}" height="${size}"><use href="#ico-coin"/></svg>`;
+	}
+	
     // Автосборка карточек из ./img/cat_001.jpg и ./img/girl_001.jpg
     function buildCards(catCount, girlCount, adultIds = new Set()) {
       const list = [];
@@ -938,7 +942,7 @@
 
     const ADULT_CARDS = new Set(["girl_001", "cat_002"]);
     // Поменяй числа (сколько котов, сколько девушек) под свои файлы в ./img/
-    const CARDS = buildCards(2, 2, ADULT_CARDS);
+    const CARDS = buildCards(5, 5, ADULT_CARDS);
 
     const FAKE_LEADERS = [
       { name: "night_owl_99", streak: 27 },
@@ -1125,8 +1129,8 @@
 
         tg?.HapticFeedback?.notificationOccurred("success");
         toast.textContent = milestoneBonus
-          ? `✅ +${earned} 🪙 (10-streak bonus!) • It's ${whoLabel} (${currentCard.pct}% right)`
-          : `✅ +${earned} 🪙 • It's ${whoLabel} (${currentCard.pct}% right)`;
+          ? `✅ +${earned} ${coinHtml(14)} (10-streak bonus!) • It's ${whoLabel} (${currentCard.pct}% right)`
+          : `✅ +${earned} ${coinHtml(14)} • It's ${whoLabel} (${currentCard.pct}% right)`;
       } else {
         // Промах: проверяем щит
         if (state.shields > 0) {
@@ -1213,7 +1217,7 @@
 
     function buyShield() {
       if (state.coins < 80) {
-        alert("Not enough coins (need 80 🪙)");
+        alert("Not enough coins (need 80 coins)");
         return;
       }
       state.coins -= 80;
@@ -1225,7 +1229,7 @@
 
     function buyEnergyCoins() {
       if (state.coins < 60) {
-        alert("Not enough coins (need 60 🪙)");
+        alert("Not enough coins (need 60 coins)");
         return;
       }
       state.coins -= 60;
